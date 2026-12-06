@@ -1,0 +1,35 @@
+# Java / Maven / Backend
+backend/target/
+*.jar
+*.war
+*.class
+.mvn/timing.properties
+backend/.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Armazenamento local de uploads e banco H2
+uploads-temp/
+backend/uploads-temp/
+backend/storage/
+backend/uploads/
+*.db
+*.mv.db
+*.trace.db
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Segredos e variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# IDEs e Sistema Operacional
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

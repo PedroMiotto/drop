@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>drop — Preview Responsivo (3 Formatos)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #050507;
+      color: #FAFAFA;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #27272A;
+      margin-bottom: 24px;
+    }
+    .toolbar h1 {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    select, button {
+      background: #18181B;
+      color: #FAFAFA;
+      border: 1px solid #3F3F46;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    select:hover, button:hover {
+      border-color: #71717A;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: flex-start;
+    }
+    .viewport-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .viewport-label {
+      font-size: 0.8125rem;
+      color: #A1A1AA;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    /* Wrapper com escala visual proporcional para caber lado a lado na tela */
+    .frame-box {
+      border: 1px solid #27272A;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #09090B;
+    }
+    .frame-desktop { width: 720px; height: 450px; }
+    .frame-desktop iframe { width: 1440px; height: 900px; transform: scale(0.5); transform-origin: 0 0; border: 0; }
+
+    .frame-vertical { width: 324px; height: 576px; }
+    .frame-vertical iframe { width: 1080px; height: 1920px; transform: scale(0.3); transform-origin: 0 0; border: 0; }
+
+    .frame-mobile { width: 273px; height: 591px; }
+    .frame-mobile iframe { width: 390px; height: 844px; transform: scale(0.7); transform-origin: 0 0; border: 0; }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <h1>drop — Preview Multi-Tela (Desktop · Vertical · Smartphone)</h1>
+    <div class="controls">
+      <label for="screen-select" style="display:flex;align-items:center;gap:8px;font-size:14px;">
+        Tela:
+        <select id="screen-select">
+          <option value="screen-home">A. Página Inicial</option>
+          <option value="screen-select">B. Seleção de Arquivos</option>
+          <option value="screen-validation-error">B2. Erro de Validação</option>
+          <option value="screen-uploading">C. Upload em Andamento</option>
+          <option value="screen-upload-error">C2. Erro de Rede</option>
+          <option value="screen-done">D. Transferência Concluída</option>
+          <option value="screen-download">E. Página de Download</option>
+          <option value="screen-expired">F. Link Expirado / Inválido</option>
+        </select>
+      </label>
+      <button type="button" id="toggle-all-themes">Alternar Tema nos 3 Frames</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="viewport-card">
+      <span class="viewport-label">Desktop Horizontal (1440 × 900 · escala 50%)</span>
+      <div class="frame-box frame-desktop">
+        <iframe id="if-desktop" src="index.html?screen=screen-home&hideNav=1" title="Preview Desktop 1440x900"></iframe>
+      </div>
+    </section>
+
+    <section class="viewport-card">
+      <span class="viewport-label">Monitor Vertical (1080 × 1920 · escala 30%)</span>
+      <div class="frame-box frame-vertical">
+        <iframe id="if-vertical" src="index.html?screen=screen-home&hideNav=1" title="Preview Monitor Vertical 1080x1920"></iframe>
+      </div>
+    </section>
+
+    <section class="viewport-card">
+      <span class="viewport-label">Smartphone (390 × 844 · escala 70%)</span>
+      <div class="frame-box frame-mobile">
+        <iframe id="if-mobile" src="index.html?screen=screen-home&hideNav=1" title="Preview Smartphone 390x844"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var select = document.getElementById('screen-select');
+    var frames = [
+      document.getElementById('if-desktop'),
+      document.getElementById('if-vertical'),
+      document.getElementById('if-mobile')
+    ];
+
+    select.addEventListener('change', function () {
+      var target = select.value;
+      frames.forEach(function (f) {
+        f.src = 'index.html?screen=' + encodeURIComponent(target) + '&hideNav=1';
+      });
+    });
+
+    document.getElementById('toggle-all-themes').addEventListener('click', function () {
+      frames.forEach(function (f) {
+        try {
+          var doc = f.contentDocument || f.contentWindow.document;
+          var btn = doc.getElementById('theme-toggle');
+          if (btn) btn.click();
+        } catch (e) {}
+      });
+    });
+  </script>
+</body>
+</html>
