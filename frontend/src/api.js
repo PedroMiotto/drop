@@ -42,7 +42,7 @@ export function createTransfer(files, expiration, onProgress, onXhrReady) {
       if (xhr.status >= 200 && xhr.status < 300) {
         resolve(data);
       } else {
-        const err = new Error((data && data.message) || 'Falha ao enviar os ficheiros.');
+        const err = new Error((data && data.message) || '');
         err.status = xhr.status;
         err.data = data;
         reject(err);
@@ -51,7 +51,7 @@ export function createTransfer(files, expiration, onProgress, onXhrReady) {
 
     xhr.addEventListener('error', () => {
       clearXhrRef();
-      const err = new Error('A ligação com o servidor caiu durante a transferência.');
+      const err = new Error('');
       err.isNetworkError = true;
       reject(err);
     });
@@ -81,7 +81,7 @@ export async function getTransfer(transferId) {
   }
 
   if (!response.ok) {
-    const err = new Error((data && data.message) || 'Transferência indisponível.');
+    const err = new Error((data && data.message) || '');
     err.status = response.status;
     err.data = data;
     throw err;
@@ -112,7 +112,7 @@ export async function deleteTransfer(transferId, deleteToken) {
     try {
       data = await response.json();
     } catch (_) {}
-    const err = new Error((data && data.message) || 'Não foi possível excluir a transferência.');
+    const err = new Error((data && data.message) || '');
     err.status = response.status;
     throw err;
   }
@@ -129,7 +129,7 @@ export async function reportTransfer(transferId) {
     try {
       data = await response.json();
     } catch (_) {}
-    const err = new Error((data && data.message) || 'Não foi possível registar a denúncia.');
+    const err = new Error((data && data.message) || '');
     err.status = response.status;
     throw err;
   }
